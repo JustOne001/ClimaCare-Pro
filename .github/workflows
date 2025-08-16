@@ -1,0 +1,19 @@
+name: Déploiement Automatique
+
+on:
+  push:
+    branches: [ "main" ]  # Se déclenche sur les pushes vers "main"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Installer les dépendances
+        run: npm install  # Exemple pour Node.js
+
+      - name: Déployer
+        run: |
+          echo "Ajoutez ici vos commandes (ex: scp, rsync, etc.)"
